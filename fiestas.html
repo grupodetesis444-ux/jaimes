@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fiestas — Agenda y Venta de Entradas</title>
+  <link rel="stylesheet" href="fiestas.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>Agenda de Fiestas</h1>
+      <nav>
+        <a href="fiestas.html" class="active">Fiestas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="controls">
+      <input id="search" type="search" placeholder="Buscar evento..." />
+      <select id="filter-date">
+        <option value="all">Todas las fechas</option>
+        <option value="upcoming">Próximas</option>
+        <option value="past">Pasadas</option>
+      </select>
+      <div class="stats" id="overall-stats" aria-live="polite"></div>
+    </section>
+
+    <section id="events-list" class="grid" aria-live="polite">
+      <!-- tarjetas de eventos generadas por JS -->
+    </section>
+  </main>
+
+  <!-- Modal compra -->
+  <div id="buy-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+      <button id="buy-close" class="close" aria-label="Cerrar">&times;</button>
+      <h2 id="buy-title">Comprar entradas</h2>
+      <p id="buy-event-name"></p>
+      <p><strong>Disponibles:</strong> <span id="buy-available"></span></p>
+      <label for="buy-qty">Cantidad</label>
+      <input id="buy-qty" type="number" min="1" value="1" />
+      <div class="modal-actions">
+        <button id="confirm-buy" class="btn primary">Confirmar compra</button>
+        <button id="cancel-buy" class="btn ghost">Cancelar</button>
+      </div>
+      <p id="buy-status" class="status"></p>
+    </div>
+  </div>
+
+  <footer class="footer wrap">
+    <p>© <span id="year"></span> Agenda de Fiestas</p>
+  </footer>
+
+  <script src="fiestas.js"></script>
+</body>
+</html>
